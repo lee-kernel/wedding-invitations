@@ -18,7 +18,7 @@ export const imageSlots = {
   hero: { src: invitationImage('hero.webp'), label: '01 / 首屏创意主视觉', alt: `${wedding.groom}与${wedding.bride}的婚礼创意主视觉` },
   childLeft: { src: invitationImage('child-left.webp'), label: '左侧小朋友头像', alt: '左侧小朋友头像' },
   childRight: { src: invitationImage('child-right.webp'), label: '右侧小朋友头像', alt: '右侧小朋友头像' },
-  musicCover: { src: invitationImage('music-cover.webp'), label: '音乐封面', alt: `${wedding.groom}与${wedding.bride}的婚礼音乐封面` },
+  musicCover: { src: invitationImage('music-cover.webp'), label: '音乐封面', alt: `${music.artist}《${music.title}》音乐封面` },
   portrait: { src: invitationImage('portrait.webp'), label: '02 / 双人竖图', alt: `${wedding.groom}与${wedding.bride}并肩合影` },
   storyLeft: { src: invitationImage('story-left.webp'), label: '03 / 故事左图', alt: `${wedding.groom}与${wedding.bride}的婚礼故事照片` },
   storyRight: { src: invitationImage('story-right.webp'), label: '04 / 故事右图', alt: `${wedding.groom}与${wedding.bride}的婚礼故事照片` },
