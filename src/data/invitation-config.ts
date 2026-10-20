@@ -1,7 +1,7 @@
 // 日常修改入口：姓名、日期、地点、文案。日期使用 YYYY-MM-DD，时间使用 HH:mm。
 export const invitation = {
-  groom: '张子乔',
-  bride: '陈美嘉',
+  groom: '李文杰',
+  bride: '曹思嘉',
   date: '2027-01-31',
   // 农历请随公历日期手动核对。
   lunar: '农历腊月廿四',
