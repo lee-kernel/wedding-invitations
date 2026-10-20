@@ -1738,12 +1738,12 @@ a:focus-visible,
 }
 
 .music-card>.photo-slot {
-  border-radius: 0;
+  border-radius: 50%;
   box-shadow: inset 0 0 0 1px rgb(167 47 60 / 12%);
 }
 
-.music-card>.photo-slot img {
-  object-fit: contain;
+.music-card[data-playing='true']>.photo-slot {
+  animation: music-disc-spin 7s linear infinite;
 }
 
 .music-card[data-playing='true'] .bow-equalizer {
