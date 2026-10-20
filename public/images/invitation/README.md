@@ -12,6 +12,8 @@
 | `story-focus.webp` | 故事主图 | 4:5 | 1600 × 2000 |
 | `gallery-wide.webp` | 横向画廊第一张 | 16:9 | 1920 × 1080 |
 | `gallery-close.webp` | 横向画廊第二张 | 16:9 | 1920 × 1080 |
+| `album-third.webp` | 相册第三张，独立于欢迎段照片 | 4:5 | 1200 × 1500 |
+| `album-fourth.webp` | 相册第四张，独立于故事主图 | 4:5 | 1200 × 1500 |
 | `wedding-date.webp` | 日期旁配图 | 4:5 | 1200 × 1500 |
 | `venue.webp` | 场地或地图图片 | 5:3 | 1600 × 960 |
 

@@ -25,6 +25,8 @@ export const imageSlots = {
   focus: { src: invitationImage('story-focus.webp'), label: '05 / 故事主图', alt: `${wedding.groom}与${wedding.bride}的婚纱照` },
   wide: { src: invitationImage('gallery-wide.webp'), label: '06 / 横向照片', alt: `${wedding.groom}与${wedding.bride}的横向婚纱照` },
   close: { src: invitationImage('gallery-close.webp'), label: '07 / 横向近景', alt: `${wedding.groom}与${wedding.bride}的近景婚纱照` },
+  albumThird: { src: invitationImage('album-third.webp'), label: '相册第三张', alt: `${wedding.groom}与身穿红色礼服的${wedding.bride}在中式窗前合影` },
+  albumFourth: { src: invitationImage('album-fourth.webp'), label: '相册第四张', alt: `${wedding.groom}与${wedding.bride}在夕阳花架前并肩合影` },
   date: { src: invitationImage('wedding-date.webp'), label: '08 / 日期配图', alt: `${wedding.groom}与${wedding.bride}的婚礼日期配图` },
   venue: { src: invitationImage('venue.webp'), label: '09 / 场地图片', alt: '婚礼场地或交通示意图片' },
 };
@@ -94,8 +96,8 @@ export const letterNotes = [
 export const albumPhotos = [
   { ...imageSlots.wide, caption: '把喜欢，留在每一帧里。', previewIndex: 4 },
   { ...imageSlots.close, caption: '镜头再近一点，幸福也是。', previewIndex: 5 },
-  { ...imageSlots.portrait, caption: '最好的风景，是身旁的你。', previewIndex: 0 },
-  { ...imageSlots.focus, caption: '往后的照片，都想和你一起。', previewIndex: 3 },
+  { ...imageSlots.albumThird, caption: '最好的风景，是身旁的你。', previewIndex: 6 },
+  { ...imageSlots.albumFourth, caption: '往后的照片，都想和你一起。', previewIndex: 7 },
 ];
 export const chatMessages = [
   { from: 'bride', text: '相册选好了吗？要选最好看的。' },

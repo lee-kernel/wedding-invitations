@@ -47,6 +47,8 @@ const previewPhotos = [
   { src: imageSlots.focus.src, alt: imageSlots.focus.alt },
   { src: imageSlots.wide.src, alt: imageSlots.wide.alt },
   { src: imageSlots.close.src, alt: imageSlots.close.alt },
+  { src: imageSlots.albumThird.src, alt: imageSlots.albumThird.alt },
+  { src: imageSlots.albumFourth.src, alt: imageSlots.albumFourth.alt },
 ];
 const previewIndex = ref<number | null>(null);
 
