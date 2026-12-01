@@ -6,13 +6,13 @@ export const invitation = {
   // 农历请随公历日期手动核对。
   lunar: '农历腊月廿四',
   utcOffset: '+08:00',
-  venue: '宣城市宣州区徽苑一楼',
-  room: '2号厅',
-  mapKeyword: '宣城市宣州区徽苑',
+  venue: '屹桥礼宴艺术中心·宣城店',
+  room: '宴会厅:施华洛',
+  mapKeyword: '宣城市宣州区江西大道仁和时代广场',
   mapCity: '宣城市',
   mapRegion: '宣州区',
-  welcome: '17:28',
-  ceremony: '17:58',
+  welcome: '11:28',
+  ceremony: '11:38',
   rsvpUrl: 'https://wj.qq.com/s2/28309220/ilca/',
   // 留空时按配置生成邀请图；指定成品图后，需自行同步图片内的文字。
   invitationImage: '',

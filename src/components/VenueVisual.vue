@@ -36,46 +36,184 @@ const failed = ref(false);
       <KittyAccent class="venue-keepsake-bow" variant="bow" />
       <p class="venue-keepsake-eyebrow">WEDDING VENUE · {{ wedding.mapCity }} · {{ wedding.mapRegion }}</p>
 
-      <svg class="venue-map-art" viewBox="0 0 360 190" aria-hidden="true" focusable="false">
+      <svg class="venue-map-art" viewBox="0 0 560 320" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="venue-pin-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#f3b6c8" stop-opacity="0.55" />
+            <stop offset="0%" stop-color="#f3b6c8" stop-opacity="0.65" />
             <stop offset="100%" stop-color="#f3b6c8" stop-opacity="0" />
           </radialGradient>
+          <clipPath id="venue-map-clip">
+            <rect x="4" y="4" width="552" height="312" rx="12" />
+          </clipPath>
         </defs>
 
-        <!-- Decorative map grid & soft avenue curves -->
-        <g stroke="#ead2da" stroke-width="1" fill="none">
-          <path d="M24 52 H336 M24 142 H336 M88 20 V172 M272 20 V172" opacity="0.55" />
-          <path d="M18 152 C86 148, 114 96, 180 96 S274 48, 342 44" stroke="#dfbac7" stroke-width="8" stroke-linecap="round" opacity="0.45" />
-          <path d="M62 28 C118 58, 138 96, 180 96 S244 134, 304 162" stroke="#ebd4dc" stroke-width="5" stroke-linecap="round" opacity="0.55" />
-        </g>
+        <!-- Framed paper map canvas -->
+        <rect x="4" y="4" width="552" height="312" rx="12" fill="#fffcfd" stroke="#f0dbe2" stroke-width="1.2" />
 
-        <!-- Dashed arrival route leading to venue -->
-        <path
-          d="M26 152 C90 148, 116 96, 180 96"
-          fill="none"
-          stroke="#a72f3c"
-          stroke-width="2"
-          stroke-dasharray="5 6"
-          stroke-linecap="round"
-        />
-        <circle cx="26" cy="152" r="4" fill="#fff7f8" stroke="#a72f3c" stroke-width="2" />
+        <g clip-path="url(#venue-map-clip)">
+          <!-- Subtle grid -->
+          <g stroke="#f6e7ec" stroke-width="0.9" fill="none">
+            <path d="M4 80 H556 M4 160 H556 M4 240 H556 M140 4 V316 M280 4 V316 M420 4 V316" />
+          </g>
 
-        <!-- Huizhou-inspired eave silhouette & warm glow -->
-        <circle cx="180" cy="92" r="54" fill="url(#venue-pin-glow)" />
-        <g transform="translate(180 62)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-54 16 Q-28 8 0 -4 Q28 8 54 16" stroke="#c37d92" stroke-width="2.2" />
-          <path d="M-58 14 Q-54 8 -48 13 M58 14 Q54 8 48 13" stroke="#c37d92" stroke-width="2" />
-          <path d="M-38 16 V48 H38 V16" stroke="#dcb3c0" stroke-width="1.5" fill="#fffafb" fill-opacity="0.82" />
-          <path d="M-13 48 V31 A13 13 0 0 1 13 31 V48" stroke="#e4c2cd" stroke-width="1.4" fill="#fae9ec" />
-        </g>
+          <!-- 九曲公园 (Park & lake northwest of venue) -->
+          <path
+            d="M156 58 L244 28 L344 108 L266 172 L204 152 Z"
+            fill="#eef6ef"
+            stroke="#d7e7d8"
+            stroke-width="1.2"
+          />
+          <ellipse
+            cx="244"
+            cy="74"
+            rx="24"
+            ry="13"
+            transform="rotate(-22 244 74)"
+            fill="#e2eff8"
+            stroke="#cce0ef"
+            stroke-width="1"
+          />
+          <text x="242" y="114" text-anchor="middle" class="map-park-label">九曲公园</text>
 
-        <!-- Central Double Happiness Pin -->
-        <g transform="translate(180 88)">
-          <circle r="20" fill="#a72f3c" />
-          <circle r="16.5" fill="none" stroke="#ffdce6" stroke-width="1" stroke-dasharray="2.5 2.5" />
-          <text y="6" text-anchor="middle" class="venue-pin-char">囍</text>
+          <!-- 宣城仁和时代广场 block -->
+          <path
+            d="M226 176 L314 114 L366 146 L304 218 Z"
+            fill="#fceef3"
+            stroke="#e9c8d4"
+            stroke-width="1.3"
+          />
+          <text x="314" y="158" text-anchor="middle" class="map-area-label">宣城仁和</text>
+          <text x="314" y="172" text-anchor="middle" class="map-area-label">时代广场</text>
+
+          <!-- 宝城路 -->
+          <path
+            d="M0 94 L282 0"
+            stroke="#e6c4d0"
+            stroke-width="9"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <text x="72" y="54" text-anchor="middle" class="map-road-label" transform="rotate(-18 72 54)">宝城路</text>
+
+          <!-- 梅园路 -->
+          <path
+            d="M248 0 L414 132"
+            stroke="#eed8e0"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <text x="344" y="60" text-anchor="middle" class="map-road-label" transform="rotate(38 344 60)">梅园路</text>
+
+          <!-- 创业路 -->
+          <path
+            d="M278 296 L396 108"
+            stroke="#e6c4d0"
+            stroke-width="8.5"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <text x="380" y="132" text-anchor="middle" class="map-road-label" transform="rotate(-58 380 132)">创业路</text>
+
+          <!-- 景德路 -->
+          <path
+            d="M424 320 L476 208"
+            stroke="#eed8e0"
+            stroke-width="6"
+            stroke-linecap="round"
+            fill="none"
+          />
+
+          <!-- 水阳江西大道 (Main arterial road) -->
+          <path
+            d="M120 0 L206 174 Q222 192 256 204 L560 308"
+            stroke="#dfbac7"
+            stroke-width="12"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+          <path
+            d="M120 0 L206 174 Q222 192 256 204 L560 308"
+            stroke="#fff9fa"
+            stroke-width="1.2"
+            stroke-dasharray="5 6"
+            fill="none"
+            opacity="0.85"
+          />
+          <text x="446" y="284" text-anchor="middle" class="map-road-label" transform="rotate(19 446 284)">水阳江西大道</text>
+
+          <!-- Dashed arrival routes leading into venue -->
+          <path
+            d="M134 28 L206 174 Q222 192 256 202 L258 164"
+            fill="none"
+            stroke="#a72f3c"
+            stroke-width="2.4"
+            stroke-dasharray="6 5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M524 296 L256 202 L258 164"
+            fill="none"
+            stroke="#a72f3c"
+            stroke-width="2.4"
+            stroke-dasharray="6 5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="134" cy="28" r="4.5" fill="#fff7f8" stroke="#a72f3c" stroke-width="2.2" />
+          <circle cx="524" cy="296" r="4.5" fill="#fff7f8" stroke="#a72f3c" stroke-width="2.2" />
+
+          <!-- Landmarks -->
+          <g class="map-landmark">
+            <!-- 中国建设银行 -->
+            <circle cx="292" cy="202" r="3.2" fill="#c37d92" />
+            <text x="292" y="193" text-anchor="middle">建设银行</text>
+
+            <!-- 东方大厦 -->
+            <circle cx="418" cy="162" r="3.2" fill="#c37d92" />
+            <text x="428" y="166">东方大厦</text>
+
+            <!-- 世纪缘国际酒店 -->
+            <circle cx="366" cy="206" r="3.2" fill="#c37d92" />
+            <text x="376" y="210">世纪缘国际酒店</text>
+
+            <!-- 浙商大厦 -->
+            <circle cx="412" cy="240" r="3.2" fill="#c37d92" />
+            <text x="422" y="244">浙商大厦</text>
+
+            <!-- 万达广场 -->
+            <circle cx="508" cy="256" r="3.2" fill="#c37d92" />
+            <text x="508" y="244" text-anchor="middle">万达广场</text>
+
+            <!-- 红星美凯龙 -->
+            <circle cx="352" cy="290" r="3.2" fill="#c37d92" />
+            <text x="342" y="294" text-anchor="end">红星美凯龙</text>
+
+            <!-- 停车场 P -->
+            <g transform="translate(216 242)">
+              <circle r="8.5" fill="#c37d92" />
+              <text y="3.5" text-anchor="middle" class="map-parking-p">P</text>
+              <text x="14" y="3.5">停车场</text>
+            </g>
+          </g>
+
+          <!-- Venue glow & Central Double Happiness Pin -->
+          <circle cx="258" cy="164" r="44" fill="url(#venue-pin-glow)" />
+          <g transform="translate(258 164)">
+            <circle r="17" fill="#a72f3c" />
+            <circle r="13.8" fill="none" stroke="#ffdce6" stroke-width="1" stroke-dasharray="2.5 2.5" />
+            <text y="5.5" text-anchor="middle" class="venue-pin-char">囍</text>
+          </g>
+
+          <!-- Subtle compass rose -->
+          <g transform="translate(524 34)" opacity="0.72">
+            <circle r="13" fill="#fffafb" stroke="#ebd4dc" stroke-width="1" />
+            <path d="M0 -8 L2.6 0 L0 -1.8 L-2.6 0 Z" fill="#a72f3c" />
+            <path d="M0 8 L2.6 0 L0 1.8 L-2.6 0 Z" fill="#dfbac7" />
+            <text y="-15" text-anchor="middle" class="map-compass-n">N</text>
+          </g>
         </g>
       </svg>
 
@@ -149,14 +287,14 @@ const failed = ref(false);
 }
 
 .venue-map-art {
-  width: min(100%, 340px);
+  width: min(100%, 540px);
   height: auto;
   overflow: visible;
 }
 
 .venue-pin-char {
   fill: #fff7f8;
-  font: 700 18px/1 var(--hand);
+  font: 700 17px/1 var(--hand);
 }
 
 .venue-keepsake-meta {
@@ -174,6 +312,54 @@ const failed = ref(false);
   color: #967681;
   font: 12px/1.6 var(--sans);
   letter-spacing: .05em;
+}
+
+.map-area-label {
+  fill: #b47388;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: .08em;
+  paint-order: stroke;
+  stroke: #fceef3;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.map-park-label {
+  fill: #6e9472;
+  font: 500 11.5px/1 var(--sans);
+  letter-spacing: .12em;
+}
+
+.map-road-label {
+  fill: #986576;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: .12em;
+  paint-order: stroke;
+  stroke: #fffcfd;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.map-landmark text {
+  fill: #78505e;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: .04em;
+  paint-order: stroke;
+  stroke: #fffcfd;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.map-landmark .map-parking-p {
+  fill: #fff7f8;
+  font: 700 10.5px/1 var(--sans);
+  letter-spacing: 0;
+  stroke: none;
+}
+
+.map-compass-n {
+  fill: #a72f3c;
+  font: 700 9px/1 var(--sans);
 }
 
 @media (max-width: 900px) {
