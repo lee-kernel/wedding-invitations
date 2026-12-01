@@ -34,7 +34,6 @@ const glyphs = [
   .join('');
 const families = [
   ['Noto Serif SC', 'letter-serif', null],
-  ['Ma Shan Zheng', 'letter-brush', 'mashanzheng'],
 ];
 for (const [family, file, license] of families) {
   const cssURL = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family)}:wght@400&display=swap&text=${encodeURIComponent(glyphs)}`;

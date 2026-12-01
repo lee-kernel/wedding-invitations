@@ -10,86 +10,46 @@ export const chatProfiles = {
 };
 
 export const music = {
-  title: '达尔文',
-  artist: '林俊杰',
+  title: 'Perfect',
+  artist: 'Ed Sheeran',
   src: `${import.meta.env.BASE_URL}audio/wedding-song.mp3`,
 };
 export const imageSlots = {
-  hero: { src: invitationImage('hero.webp'), label: '01 / 首屏创意主视觉', alt: `${wedding.groom}与${wedding.bride}的婚礼创意主视觉` },
-  childLeft: { src: invitationImage('child-left.webp'), label: '左侧小朋友头像', alt: '左侧小朋友头像' },
-  childRight: { src: invitationImage('child-right.webp'), label: '右侧小朋友头像', alt: '右侧小朋友头像' },
-  musicCover: { src: invitationImage('music-cover.webp'), label: '音乐封面', alt: `${music.artist}《${music.title}》音乐封面` },
-  portrait: { src: invitationImage('portrait.webp'), label: '02 / 双人竖图', alt: `${wedding.groom}与${wedding.bride}并肩合影` },
-  storyLeft: { src: invitationImage('story-left.webp'), label: '03 / 故事左图', alt: `${wedding.groom}与${wedding.bride}的婚礼故事照片` },
-  storyRight: { src: invitationImage('story-right.webp'), label: '04 / 故事右图', alt: `${wedding.groom}与${wedding.bride}的婚礼故事照片` },
-  focus: { src: invitationImage('story-focus.webp'), label: '05 / 故事主图', alt: `${wedding.groom}与${wedding.bride}的婚纱照` },
-  wide: { src: invitationImage('gallery-wide.webp'), label: '06 / 横向照片', alt: `${wedding.groom}与${wedding.bride}的横向婚纱照` },
-  close: { src: invitationImage('gallery-close.webp'), label: '07 / 横向近景', alt: `${wedding.groom}与${wedding.bride}的近景婚纱照` },
-  albumThird: { src: invitationImage('album-third.webp'), label: '相册第三张', alt: `${wedding.groom}与身穿红色礼服的${wedding.bride}在中式窗前合影` },
-  albumFourth: { src: invitationImage('album-fourth.webp'), label: '相册第四张', alt: `${wedding.groom}与${wedding.bride}在夕阳花架前并肩合影` },
-  date: { src: invitationImage('wedding-date.webp'), label: '08 / 日期配图', alt: `${wedding.groom}与${wedding.bride}的婚礼日期配图` },
-  venue: { src: invitationImage('venue.webp'), label: '09 / 场地图片', alt: '婚礼场地或交通示意图片' },
+  hero: { src: invitationImage('hero.webp'), label: '01 / 首屏创意主视觉', alt: `${wedding.groom}与${wedding.bride}的婚礼创意主视觉`, position: '50% 30%' },
+  childLeft: { src: invitationImage('child-left.webp'), label: '左侧小朋友头像', alt: '左侧小朋友头像', position: '50% 50%' },
+  childRight: { src: invitationImage('child-right.webp'), label: '右侧小朋友头像', alt: '右侧小朋友头像', position: '50% 50%' },
+  musicCover: { src: invitationImage('music-cover.webp'), label: '音乐封面', alt: `${music.artist}《${music.title}》音乐封面`, position: '50% 50%' },
+  portrait: { src: invitationImage('portrait.webp'), label: '02 / 双人竖图', alt: `${wedding.groom}与${wedding.bride}在夕阳海边的并肩合影`, position: '50% 68%' },
+  storyLeft: { src: invitationImage('story-left.webp'), label: '03 / 故事左图', alt: `${wedding.groom}与${wedding.bride}的室内婚纱照`, position: '50% 60%' },
+  storyRight: { src: invitationImage('story-right.webp'), label: '04 / 故事右图', alt: `${wedding.groom}与${wedding.bride}在水晶灯下的婚纱照`, position: '50% 48%' },
+  focus: { src: invitationImage('story-focus.webp'), label: '05 / 故事主图', alt: `${wedding.groom}与${wedding.bride}在草坪老爷车前的婚纱照`, position: '50% 82%' },
+  wide: { src: invitationImage('gallery-wide.webp'), label: '06 / 复古礼服婚纱照', alt: `${wedding.groom}与头戴纱帽的${wedding.bride}牵手相望`, position: '50% 88%' },
+  close: { src: invitationImage('gallery-close.webp'), label: '07 / 室内近景婚纱照', alt: `${wedding.groom}与${wedding.bride}相依的近景婚纱照`, position: '50% 86%' },
+  albumThird: { src: invitationImage('album-third.webp'), label: '08 / 中式礼服婚纱照', alt: `${wedding.groom}与身穿红色礼服的${wedding.bride}在中式窗前合影`, position: '50% 86%' },
+  albumFourth: { src: invitationImage('album-fourth.webp'), label: '09 / 夕阳花架婚纱照', alt: `${wedding.groom}与${wedding.bride}在夕阳花架前并肩合影`, position: '50% 78%' },
+  venue: { src: invitationImage('venue.webp'), label: '场地图片', alt: `${wedding.venue}${wedding.room}场地示意`, position: '50% 50%' },
 };
 
 export const photographs = [
   {
-    src: 'courtyard',
-    label: '在你身旁',
     index: '01',
+    label: '在你身旁',
     caption: '人间的风景很多，\n我偏爱有你的这一处。',
-    paper: 'letter',
-    carrier: '一封信笺',
-    alt: `${wedding.bride}身穿红色长裙，与${wedding.groom}在中式庭院相望`,
-    position: '50% 46%',
   },
   {
-    src: 'promise',
-    label: '把爱写成日常',
     index: '02',
+    label: '把爱写成日常',
     caption: '那些平凡的小事，\n因为是你，都值得珍藏。',
-    paper: 'memo',
-    carrier: '一页日常',
-    alt: `${wedding.groom}轻吻身穿白色婚纱的${wedding.bride}的额头`,
-    position: '50% 37%',
   },
   {
-    src: 'together',
-    label: '往后的每一页',
     index: '03',
+    label: '往后的每一页',
     caption: '不用赶路。\n往后的日子，我们慢慢走。',
-    paper: 'postcard',
-    carrier: '一张明信片',
-    alt: `${wedding.groom}与${wedding.bride}在花园中相拥，${wedding.bride}手捧白花`,
-    position: '50% 35%',
   },
   {
-    src: 'a-long-way',
-    label: '都想和你一起',
     index: '04',
+    label: '都想和你一起',
     caption: '这一页写我们，\n下一页，想请你也在场。',
-    paper: 'book',
-    carrier: '一页余生',
-    alt: '新人牵手走过宽阔的绿色草坪',
-    position: '50% 58%',
-  },
-];
-export const letterNotes = [
-  {
-    label: '一纸短，情意长',
-    caption:
-      '把平凡的日子，\n过成我们的日子。\n\n也把这份欢喜，\n郑重地交给你。',
-  },
-  {
-    label: '共赴我们的婚礼',
-    caption: `${wedding.dateLong} · ${wedding.day}\n${wedding.lunar}\n${wedding.welcome} 到场 · ${wedding.ceremony} 仪式\n${wedding.venue}\n${wedding.room}`,
-  },
-  {
-    label: `${wedding.groom} & ${wedding.bride}`,
-    caption: '有你在，才是圆满。\n诚邀你，与我们一起，\n开启人生的新一页。',
-  },
-  {
-    label: '致 · 亲爱的你',
-    caption: '有些欢喜，想当面说。\n\n有些时刻，想与你一起。',
   },
 ];
 

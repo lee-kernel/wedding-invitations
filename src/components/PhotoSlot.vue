@@ -8,6 +8,7 @@ const props = withDefaults(defineProps<{
   label: string;
   alt: string;
   ratio?: string;
+  position?: string;
   eager?: boolean;
   previewable?: boolean;
   reveal?: boolean;
@@ -15,6 +16,7 @@ const props = withDefaults(defineProps<{
   revealDelay?: number;
 }>(), {
   ratio: '4 / 5',
+  position: '50% 50%',
   eager: false,
   previewable: false,
   reveal: false,
@@ -78,7 +80,7 @@ onBeforeUnmount(() => {
       'has-reveal': reveal,
       'is-revealed': revealed,
     }"
-    :style="{ '--photo-ratio': ratio, '--photo-reveal-delay': `${revealDelay}ms` }"
+    :style="{ '--photo-ratio': ratio, '--photo-position': position, '--photo-reveal-delay': `${revealDelay}ms` }"
     :data-loaded="loaded && !failed"
     :data-reveal-direction="reveal ? revealDirection : undefined"
   >

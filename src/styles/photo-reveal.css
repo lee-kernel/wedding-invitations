@@ -125,3 +125,110 @@
     animation: none;
   }
 }
+
+/* Section typography & card scroll reveals, hero entrance choreography, and calendar heart stamp. */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity .68s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+    transform .78s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.is-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.calendar-card.scroll-reveal:not(.is-in-view) .calendar-grid .chosen::before {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.38);
+}
+
+.calendar-card.is-in-view .calendar-grid .chosen::before {
+  animation: calendar-heart-stamp .76s cubic-bezier(.22, 1.32, .36, 1) .2s both;
+}
+
+@keyframes calendar-heart-stamp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.38);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1.13) scaleY(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1.06) scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.hero-entered) .just-married,
+  main:not(.hero-entered) .hero-artwork,
+  main:not(.hero-entered) .music-card,
+  main:not(.hero-entered) .hero-opening,
+  main:not(.hero-entered) .hero .countdown {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+
+  main.hero-entered .just-married,
+  main.hero-entered .hero-artwork,
+  main.hero-entered .music-card,
+  main.hero-entered .hero-opening,
+  main.hero-entered .hero .countdown {
+    animation: hero-stage-in .78s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  main.hero-entered .just-married { animation-delay: 80ms; }
+  main.hero-entered .hero-artwork { animation-delay: 160ms; }
+  main.hero-entered .music-card { animation-delay: 250ms; }
+  main.hero-entered .hero-opening { animation-delay: 330ms; }
+  main.hero-entered .hero .countdown { animation-delay: 400ms; }
+
+  .countdown-digit {
+    display: inline-block;
+    animation: countdown-digit-tick .24s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@keyframes hero-stage-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes countdown-digit-tick {
+  from {
+    opacity: .42;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-in-view {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .calendar-card.is-in-view .calendar-grid .chosen::before {
+    animation: none;
+  }
+}

@@ -8,6 +8,7 @@ export const invitation = {
   utcOffset: '+08:00',
   venue: '宣城市宣州区徽苑一楼',
   room: '2号厅',
+  mapKeyword: '宣城市宣州区徽苑',
   mapCity: '宣城市',
   mapRegion: '宣州区',
   welcome: '17:28',
